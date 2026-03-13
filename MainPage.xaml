@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:IT_ELEC2_3C.Models"
+             x:Class="IT_ELEC2_3C.MainPage"
+             Title="Student List">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="20" RowSpacing="10">
+
+        <!-- Name Entry -->
+        <Entry x:Name="NameEntry"
+               Placeholder="Enter Student Name"
+               Grid.Row="0" />
+
+        <!-- Course Entry -->
+        <Entry x:Name="CourseEntry"
+               Placeholder="Enter Course"
+               Grid.Row="1" />
+
+        <!-- Add Button -->
+        <Button Text="Add Student"
+                Clicked="OnAddStudentClicked"
+                Grid.Row="2"
+                BackgroundColor="#512BD4"
+                TextColor="White" />
+
+        <!-- Student List -->
+        <CollectionView x:Name="StudentCollectionView"
+                        Grid.Row="3">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*,*" Padding="10" BackgroundColor="#512BD4">
+                    <Label Text="Name" FontAttributes="Bold" TextColor="White" Grid.Column="0" />
+                    <Label Text="Course" FontAttributes="Bold" TextColor="White" Grid.Column="1" />
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Student">
+                    <Grid ColumnDefinitions="*,*" Padding="10">
+                        <Label Text="{Binding Name}" Grid.Column="0" VerticalOptions="Center" />
+                        <Label Text="{Binding Course}" Grid.Column="1" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="No students added yet."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontAttributes="Italic"
+                       TextColor="Gray"
+                       Margin="0,20,0,0" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
